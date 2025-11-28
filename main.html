@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Gourmet - Restaurant à Vendre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-10">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between">
+                <div class="flex space-x-7">
+                    <div>
+                        <a href="#" class="flex items-center py-4 px-2">
+                            <span class="font-semibold text-gray-900 text-2xl font-playfair">Le Gourmet</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#accueil" class="py-4 px-2 text-gray-900 border-b-4 border-amber-500 font-semibold">Accueil</a>
+                    <a href="#histoire" class="py-4 px-2 text-gray-500 hover:text-gray-900 transition duration-300">Notre Histoire</a>
+                    <a href="#menu" class="py-4 px-2 text-gray-500 hover:text-gray-900 transition duration-300">Nos Produits</a>
+                    <a href="#vente" class="py-4 px-2 text-gray-500 hover:text-gray-900 transition duration-300">À Vendre</a>
+                    <a href="#contact" class="py-4 px-2 text-gray-500 hover:text-gray-900 transition duration-300">Contact</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="outline-none mobile-menu-button">
+                        <svg class="w-6 h-6 text-gray-500" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="hidden mobile-menu">
+            <ul>
+                <li><a href="#accueil" class="block text-sm px-2 py-4 hover:bg-amber-500 transition duration-300">Accueil</a></li>
+                <li><a href="#histoire" class="block text-sm px-2 py-4 hover:bg-amber-500 transition duration-300">Notre Histoire</a></li>
+                <li><a href="#menu" class="block text-sm px-2 py-4 hover:bg-amber-500 transition duration-300">Nos Produits</a></li>
+                <li><a href="#vente" class="block text-sm px-2 py-4 hover:bg-amber-500 transition duration-300">À Vendre</a></li>
+                <li><a href="#contact" class="block text-sm px-2 py-4 hover:bg-amber-500 transition duration-300">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero flex items-center justify-center text-center text-white pt-16">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">Le Gourmet</h1>
+            <p class="text-xl md:text-2xl mb-8">Une opportunité unique d'acquérir un restaurant gastronomique établi</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#vente" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Découvrir l'offre</a>
+                <a href="#contact" class="bg-transparent hover:bg-white hover:text-gray-900 text-white font-bold py-3 px-6 border-2 border-white rounded-lg transition duration-300">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="histoire" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Notre Histoire</h2>
+                <div class="w-20 h-1 bg-amber-500 mx-auto"></div>
+            </div>
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Notre restaurant" class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+                <div class="md:w-1/2">
+                    <h3 class="text-3xl font-bold mb-6">15 ans d'excellence culinaire</h3>
+                    <p class="text-gray-600 mb-4">Fondé en 2008, Le Gourmet s'est rapidement imposé comme une référence de la gastronomie française dans la région. Notre chef étoilé a créé une carte mêlant tradition et innovation, attirant une clientèle fidèle et exigeante.</p>
+                    <p class="text-gray-600 mb-6">Aujourd'hui, nous offrons à un nouveau propriétaire passionné l'opportunité de reprendre cette entreprise florissante, avec son équipe expérimentée, son matériel haut de gamme et sa réputation établie.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-gray-100 p-4 rounded-lg flex-1 min-w-[200px]">
+                            <div class="text-amber-500 text-3xl mb-2"><i class="fas fa-utensils"></i></div>
+                            <h4 class="font-bold mb-1">85 couverts</h4>
+                            <p class="text-sm text-gray-600">Capacité d'accueil</p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex-1 min-w-[200px]">
+                            <div class="text-amber-500 text-3xl mb-2"><i class="fas fa-star"></i></div>
+                            <h4 class="font-bold mb-1">1 étoile</h4>
+                            <p class="text-sm text-gray-600">Guide Michelin</p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex-1 min-w-[200px]">
+                            <div class="text-amber-500 text-3xl mb-2"><i class="fas fa-calendar-alt"></i></div>
+                            <h4 class="font-bold mb-1">15 ans</h4>
+                            <p class="text-sm text-gray-600">D'expérience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Section -->
+    <section class="parallax h-64 flex items-center justify-center" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+        <div class="text-center text-white bg-black bg-opacity-50 p-8 rounded-lg mx-4">
+            <h3 class="text-3xl font-bold mb-4">"Une cuisine d'exception dans un cadre enchanteur"</h3>
+            <p class="text-xl">- Le Guide Gourmand</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Nos Produits Phares</h2>
+                <div class="w-20 h-1 bg-amber-500 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Découvrez quelques-unes de nos spécialités qui ont fait la réputation du restaurant et qui sont disponibles à l'achat avec le fonds de commerce.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu Item 1 -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-md transition-all">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="Boeuf Wellington" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">Bœuf Wellington</h3>
+                            <span class="text-amber-500 font-bold">€38</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Notre signature, préparée avec du filet de bœuf Angus, du foie gras et une croûte feuilletée maison.</p>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span><i class="fas fa-clock mr-1"></i> Préparation: 45min</span>
+                            <span><i class="fas fa-fire mr-1"></i> Spécialité</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-md transition-all">
+                    <img src="https://images.unsplash.com/photo-1510626176961-4b57d4fbad03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Soufflé au chocolat" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">Soufflé au chocolat</h3>
+                            <span class="text-amber-500 font-bold">€16</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Un classique revisité avec du chocolat Valrhona 70%, servi avec une glace à la vanille de Madagascar.</p>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span><i class="fas fa-clock mr-1"></i> Préparation: 25min</span>
+                            <span><i class="fas fa-star mr-1"></i> Best-seller</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-md transition-all">
+                    <img src="https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Plateau de fromages" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">Plateau de fromages</h3>
+                            <span class="text-amber-500 font-bold">€24</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Une sélection de 7 fromages d'exception affinés par notre fromager partenaire, accompagnés de confitures maison.</p>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span><i class="fas fa-cheese mr-1"></i> Produits locaux</span>
+                            <span><i class="fas fa-wine-bottle mr-1"></i> Accord mets-vins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-600 mb-6">La recette complète de ces plats et bien d'autres sont incluses dans la vente du restaurant.</p>
+                <a href="#vente" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300 inline-flex items-center">
+                    <i class="fas fa-info-circle mr-2"></i> En savoir plus sur la vente
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sale Section -->
+    <section id="vente" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Le Restaurant à Vendre</h2>
+                <div class="w-20 h-1 bg-amber-500 mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <h3 class="text-3xl font-bold mb-6">Une opportunité exceptionnelle</h3>
+                    <p class="text-gray-600 mb-6">Pour raison de retraite, nous cédons notre restaurant entièrement équipé et fonctionnel, avec son fonds de commerce, ses recettes, sa clientèle et son personnel qualifié.</p>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-xl font-bold mb-4 text-amber-600">Ce qui est inclus :</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-500 mt-1 mr-2"></i>
+                                <span>Le fonds de commerce avec droit au bail</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-500 mt-1 mr-2"></i>
+                                <span>Tout le matériel de cuisine professionnel (valeur neuve €120,000)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-500 mt-1 mr-2"></i>
+                                <span>Les recettes et savoir-faire</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-500 mt-1 mr-2"></i>
+                                <span>La cave à vin (valeur €35,000)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-500 mt-1 mr-2"></i>
+                                <span>La clientèle fidèle (chiffre d'affaires annuel €850,000)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-500 mt-1 mr-2"></i>
+                                <span>L'équipe en place (6 personnes)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-500 mt-1 mr-2"></i>
+                                <span>Période de formation et transition</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-gray-100 p-8 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold mb-6 text-center">Détails de la vente</h3>
+                        
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Prix de vente :</span>
+                                <span class="text-2xl font-bold text-amber-600">€450,000</span>
+                            </div>
+                            <div class="text-sm text-gray-500">(Possibilité de financement)</div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-2">Surface :</h4>
+                            <div class="flex justify-between">
+                                <span>Salle : 120m²</span>
+                                <span>Cuisine : 45m²</span>
+                                <span>Réserve : 20m²</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-2">Localisation :</h4>
+                            <p class="text-gray-600">Centre-ville, zone piétonne, très forte fréquentation touristique</p>
+                            <div class="mt-2">
+                                <i class="fas fa-map-marker-alt text-amber-500 mr-2"></i>
+                                <span>12 Rue Gastronomique, 75000 Paris</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-2">Horaires :</h4>
+                            <p class="text-gray-600">Mardi au Samedi : 12h-14h30 et 19h-22h30</p>
+                            <p class="text-gray-600">Dimanche soir : 19h-22h30</p>
+                            <p class="text-gray-600">Fermé le lundi</p>
+                        </div>
+                        
+                        <div class="text-center mt-8">
+                            <a href="#contact" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300 inline-flex items-center">
+                                <i class="fas fa-envelope mr-2"></i> Demander plus d'informations
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Témoignages</h2>
+                <div class="w-20 h-1 bg-amber-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <div class="text-amber-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Une expérience gastronomique inoubliable. Le bœuf Wellington est tout simplement parfait. Nous revenons chaque année pour notre anniversaire."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Sophie Martin</h4>
+                            <p class="text-sm text-gray-500">Client fidèle depuis 5 ans</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <div class="text-amber-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"L'attention portée aux détails et la qualité des produits locaux font de ce restaurant une véritable pépite. La cave à vin est exceptionnelle."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Pierre Lambert</h4>
+                            <p class="text-sm text-gray-500">Critique gastronomique</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <div class="text-amber-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Nous avons organisé notre mariage ici et tout était parfait. L'équipe est professionnelle et le cadre idéal pour un événement spécial."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Émilie et Thomas</h4>
+                            <p class="text-sm text-gray-500">Mariage en juin 2022</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c
+</html>
